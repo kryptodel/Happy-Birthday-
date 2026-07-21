@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAPPY BIRTHDAY NIGHTWING</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(180deg, #0a001f, #1a0033);
+            color: #00ffcc;
+            font-family: 'Press Start 2P', system-ui;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            image-rendering: pixelated;
+        }
+
+        .crt {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                transparent 0px,
+                transparent 2px,
+                rgba(0, 255, 200, 0.08) 2px,
+                rgba(0, 255, 200, 0.08) 4px
+            );
+            pointer-events: none;
+            z-index: 2;
+            animation: scanline 6s linear infinite;
+        }
+
+        @keyframes scanline {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+
+        .container {
+            max-width: 920px;
+            padding: 40px 30px;
+            text-align: center;
+            z-index: 3;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 3.8rem;
+            line-height: 1.1;
+            text-shadow: 
+                0 0 10px #00ffcc,
+                0 0 30px #00ffcc,
+                0 0 60px #ff00ff,
+                4px 4px 0 #ff00ff;
+            margin-bottom: 20px;
+            animation: glow 1.2s ease-in-out infinite alternate;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: #ff00ff;
+            text-shadow: 0 0 20px #ff00ff;
+            margin-bottom: 60px;
+            letter-spacing: 6px;
+        }
+
+        #birthdayBtn {
+            background: linear-gradient(45deg, #ff00ff, #ff3399);
+            color: white;
+            border: 6px solid #00ffcc;
+            padding: 28px 70px;
+            font-size: 2.1rem;
+            font-family: 'Press Start 2P';
+            cursor: pointer;
+            transition: all 0.4s;
+            box-shadow: 
+                0 0 40px #ff00ff,
+                0 0 60px #00ffcc;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            margin-bottom: 40px;
+        }
+
+        #birthdayBtn:hover {
+            transform: scale(1.15) rotate(5deg);
+            box-shadow: 0 0 70px #00ffcc;
+        }
+
+        .message-container {
+            min-height: 320px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .message {
+            font-size: 1.85rem;
+            line-height: 1.7;
+            max-width: 820px;
+            padding: 45px 50px;
+            border: 4px solid #00ffcc;
+            background: rgba(10, 0, 40, 0.9);
+            text-shadow: 0 0 25px #00ffcc;
+            box-shadow: 0 0 50px rgba(0, 255, 204, 0.6);
+            opacity: 0;
+            transition: all 0.9s ease;
+            position: relative;
+        }
+
+        .message.show {
+            opacity: 1;
+        }
+
+        .message::before {
+            content: '';
+            position: absolute;
+            top: -12px;
+            left: 30px;
+            width: 40px;
+            height: 4px;
+            background: #ff00ff;
+            box-shadow: 0 0 15px #ff00ff;
+        }
+
+        .footer {
+            position: absolute;
+            bottom: 35px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.1rem;
+            color: #00ffcc;
+            opacity: 0.85;
+            text-shadow: 0 0 10px #00ffcc;
+            white-space: nowrap;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #00ffcc, 0 0 30px #00ffcc; }
+            to { text-shadow: 0 0 20px #00ffcc, 0 0 50px #ff00ff, 0 0 80px #ff00ff; }
+        }
+
+        .neon-border {
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            right: -20px;
+            bottom: -20px;
+            border: 3px solid transparent;
+            background: linear-gradient(45deg, #00ffcc, #ff00ff) border-box;
+            -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            animation: neon-border 3s linear infinite;
+            z-index: -1;
+            opacity: 0.6;
+        }
+/* ===========================
+   MOBILE OPTIMIZATION
+=========================== */
+@media (max-width: 768px) {
+
+    body {
+        overflow-y: auto;
+        min-height: 100vh;
+        padding: 20px 10px;
+    }
+
+    .container {
+        width: 100%;
+        padding: 20px 15px;
+    }
+
+    h1 {
+        font-size: 2rem;
+        line-height: 1.3;
+        margin-bottom: 15px;
+    }
+
+    .subtitle {
+        font-size: .8rem;
+        letter-spacing: 2px;
+        margin-bottom: 35px;
+    }
+
+    #birthdayBtn {
+        width: 100%;
+        max-width: 340px;
+        padding: 18px 20px;
+        font-size: .95rem;
+        letter-spacing: 2px;
+        border-width: 4px;
+        margin-bottom: 25px;
+    }
+
+    .message-container {
+        min-height: auto;
+        width: 100%;
+    }
+
+    .message {
+        width: 100%;
+        padding: 22px 18px;
+        font-size: .95rem;
+        line-height: 1.8;
+        border-width: 3px;
+    }
+
+    .footer {
+        position: static;
+        transform: none;
+        margin-top: 25px;
+        font-size: .65rem;
+        white-space: normal;
+        text-align: center;
+        line-height: 1.5;
+    }
+
+    .neon-border {
+        top: -10px;
+        left: -10px;
+        right: -10px;
+        bottom: -10px;
+    }
+}
+
+/* Celulares pequenos */
+@media (max-width: 400px) {
+
+    h1 {
+        font-size: 1.6rem;
+    }
+
+    .subtitle {
+        font-size: .65rem;
+    }
+
+    #birthdayBtn {
+        font-size: .75rem;
+        padding: 16px;
+    }
+
+    .message {
+        font-size: .8rem;
+        padding: 18px 15px;
+    }
+
+    .footer {
+        font-size: .55rem;
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="crt"></div>
+
+    <div class="container">
+        <div class="neon-border"></div>
+        
+        <h1>HAPPY BIRTHDAY<br>NIGHTWING</h1>
+        <p class="subtitle">LEGEND OF THE NIGHT</p>
+        
+        <button id="birthdayBtn">HAPPY BIRTHDAY</button>
+        
+        <div class="message-container" id="messages">
+            <div class="message" id="currentMessage"></div>
+        </div>
+        
+        <div class="footer">
+            HAPPY BIRTHDAY PROTOCOL ACTIVATED
+        </div>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="punckrockk.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const music = document.getElementById('bgMusic');
+        const btn = document.getElementById('birthdayBtn');
+        const container = document.getElementById('messages');
+        const messageEl = document.getElementById('currentMessage');
+        
+        const phrases = [
+            "Happy Birthday, Nightwing! The coolest hero in the shadows!",
+            "Your skills are unmatched and your style is legendary!",
+            "Keep owning the night like the absolute king you are!",
+            "Another year of being unstoppable. You're a legend!",
+            "May your days be full of epic victories and neon lights!",
+            "Blüdhaven's finest — Happy Birthday, champion!",
+            "You're the definition of cool. Never stop shining!",
+            "Cheers to more flips, more wins, and more glory!",
+            "Happy Birthday! The night belongs to you!"
+        ];
+        
+        let currentIndex = 0;
+        let intervalId = null;
+        
+        function showNextMessage() {
+            messageEl.classList.remove('show');
+            
+            setTimeout(() => {
+                messageEl.textContent = phrases[currentIndex];
+                messageEl.classList.add('show');
+                currentIndex = (currentIndex + 1) % phrases.length;
+            }, 700);
+        }
+        
+        function startMessages() {
+            container.style.display = 'flex';
+            currentIndex = 0;
+            
+            messageEl.textContent = phrases[0];
+            messageEl.classList.add('show');
+            currentIndex = 1;
+            
+            intervalId = setInterval(showNextMessage, 3600);
+        }
+        
+        btn.addEventListener('click', () => {
+            music.play().catch(() => {});
+            btn.style.display = 'none';
+            startMessages();
+        });
+    </script>
+</body>
+  </html>
